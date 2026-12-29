@@ -16,6 +16,7 @@ TEAMID = ENV["TEAMID"]
 GH_PAT = ENV["GH_PAT"]
 GITHUB_WORKSPACE = ENV["GITHUB_WORKSPACE"]
 GITHUB_REPOSITORY_OWNER = ENV["GITHUB_REPOSITORY_OWNER"]
+MATCH_OWNER ||= [ENV["MATCH_OWNER"], GITHUB_REPOSITORY_OWNER].find { |owner| owner && !owner.empty? }
 FASTLANE_KEY_ID = ENV["FASTLANE_KEY_ID"]
 FASTLANE_ISSUER_ID = ENV["FASTLANE_ISSUER_ID"]
 FASTLANE_KEY = ENV["FASTLANE_KEY"]
@@ -53,7 +54,7 @@ platform :ios do
     
     match(
       type: "appstore",
-      git_basic_authorization: Base64.strict_encode64("#{GITHUB_REPOSITORY_OWNER}:#{GH_PAT}"),
+      git_basic_authorization: Base64.strict_encode64("#{MATCH_OWNER}:#{GH_PAT}"),
       app_identifier: [
         "com.#{TEAMID}.loopkit.Loop", 
         "com.#{TEAMID}.loopkit.Loop.statuswidget", 
@@ -214,7 +215,7 @@ platform :ios do
       type: "appstore",
       force: false,
       verbose: true,
-      git_basic_authorization: Base64.strict_encode64("#{GITHUB_REPOSITORY_OWNER}:#{GH_PAT}"),
+      git_basic_authorization: Base64.strict_encode64("#{MATCH_OWNER}:#{GH_PAT}"),
       app_identifier: [
         "com.#{TEAMID}.loopkit.Loop", 
         "com.#{TEAMID}.loopkit.Loop.statuswidget", 
@@ -245,7 +246,7 @@ platform :ios do
 
     match(
       type: "appstore",
-      git_basic_authorization: Base64.strict_encode64("#{GITHUB_REPOSITORY_OWNER}:#{GH_PAT}"),
+      git_basic_authorization: Base64.strict_encode64("#{MATCH_OWNER}:#{GH_PAT}"),
       app_identifier: [],
     )
 
@@ -266,7 +267,7 @@ platform :ios do
       type: "appstore",
       team_id: "#{TEAMID}",
       skip_confirmation: true,
-      git_basic_authorization: Base64.strict_encode64("#{GITHUB_REPOSITORY_OWNER}:#{GH_PAT}")
+      git_basic_authorization: Base64.strict_encode64("#{MATCH_OWNER}:#{GH_PAT}")
     )
   end
 
