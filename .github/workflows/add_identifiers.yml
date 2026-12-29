@@ -5,6 +5,7 @@ on:
 
 env:
   FASTLANE_SKIP_UPDATE_CHECK: true
+  MATCH_OWNER: ${{ vars.MATCH_OWNER || github.repository_owner }}
 
 jobs:
   validate:
